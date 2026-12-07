@@ -1,0 +1,430 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\graphicspath{{figuras/}}
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+
+\begin{document}
+
+\title{Busca e Otimização Meta-heurística: Subida de Encosta, Buscas Aleatórias, Têmpera Simulada e Algoritmos Genéticos}
+
+\author{\IEEEauthorblockN{João Lucas Lima Maia}
+\IEEEauthorblockA{\textit{Centro de Ciências Tecnológicas} \\
+\textit{Universidade de Fortaleza (UNIFOR)}\\
+Fortaleza, Brasil}
+% Para acrescentar os demais integrantes da equipe, repita o bloco abaixo:
+% \and
+% \IEEEauthorblockN{Nome do integrante}
+% \IEEEauthorblockA{\textit{Centro de Ciências Tecnológicas} \\
+% \textit{Universidade de Fortaleza (UNIFOR)}\\
+% Fortaleza, Brasil}
+}
+
+\maketitle
+
+\begin{abstract}
+Este trabalho avalia métodos de busca e otimização meta-heurística em problemas contínuos e combinatórios. Na primeira parte, a Subida de Encosta, a Busca Local Aleatória e a Busca Aleatória Global são aplicadas a seis funções de duas variáveis com restrição do tipo caixa, com 100 rodadas por algoritmo, e identifica-se o menor tamanho de vizinhança ou desvio-padrão que leva ao ótimo global. Na segunda parte, a Têmpera Simulada resolve o problema das oito rainhas e encontra as 92 soluções distintas com cerca de 536 mil avaliações da função objetivo, aproximadamente 3 por cento do espaço com uma rainha por coluna. Um algoritmo genético com seleção por torneio, recombinação de dois pontos sem repetição e mutação por troca obtém rotas subótimas para um drone que visita 160 pontos no espaço tridimensional; o elitismo mostrou-se indispensável e reduziu o custo médio de 6509 para cerca de 3300. Por fim, um algoritmo genético de codificação real, com recombinação SBX e mutação gaussiana, é comparado à Têmpera Simulada em uma função multimodal de 50 variáveis: com o mesmo número de avaliações, os dois métodos atingem medianas semelhantes, mas a Têmpera Simulada usa cerca de 34 vezes menos memória.
+\end{abstract}
+
+\begin{IEEEkeywords}
+meta-heurísticas, subida de encosta, busca aleatória, têmpera simulada, algoritmo genético, oito rainhas, caixeiro-viajante
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introdução}
+% =====================================================================
+Em um problema de otimização busca-se o vetor de variáveis $\bx$ que minimiza uma função custo ou maximiza uma função objetivo, respeitando as restrições impostas às variáveis. Quando o espaço de estados é contínuo e multimodal, ou combinatório e grande demais para ser enumerado, métodos exatos tornam-se inviáveis e recorre-se a meta-heurísticas: estratégias gerais que exploram o espaço de estados de forma guiada e trocam a garantia de otimalidade por boas soluções em tempo razoável \cite{russell2020}.
+
+Os métodos estudados dividem-se em dois grupos. Os de busca local mantêm uma única solução e custam pouca memória: a Subida de Encosta (\textit{Hill Climbing}, HC), a Busca Local Aleatória (\textit{Local Random Search}, LRS) e a Têmpera Simulada (\textit{Simulated Annealing}, SA). Esta última, proposta por Kirkpatrick \textit{et al.} \cite{kirkpatrick1983}, aceita pioras com uma probabilidade que decresce com uma temperatura, segundo o critério de Metropolis \cite{metropolis1953}, o que permite escapar de ótimos locais. A Busca Aleatória Global (\textit{Global Random Search}, GRS) sorteia candidatos em todo o domínio \cite{solis1981}. O segundo grupo é o dos métodos populacionais, representado pelos Algoritmos Genéticos (GA) \cite{holland1975,goldberg1989}, que evoluem uma população por seleção, recombinação e mutação; suas variantes de codificação real usam operadores como a recombinação binária simulada (SBX) \cite{deb1995}.
+
+Este trabalho implementa todos esses métodos do zero e os avalia experimentalmente em quatro estudos: (i) HC, LRS e GRS em seis funções de duas variáveis, entre elas as de Ackley \cite{ackley1987} e de Rastrigin \cite{rastrigin1974}; (ii) a SA no problema das oito rainhas, incluindo a busca das 92 soluções distintas; (iii) um GA para o problema do caixeiro-viajante em três dimensões, no contexto de um drone; e (iv) a comparação entre um GA não canônico e a SA em uma função multimodal de 50 variáveis. A Seção~\ref{sec:metodologia} descreve os problemas, os algoritmos e o protocolo experimental; a Seção~\ref{sec:resultados} apresenta e discute os resultados; e a Seção~\ref{sec:conclusoes} reúne as conclusões.
+
+% =====================================================================
+\section{Metodologia}\label{sec:metodologia}
+% =====================================================================
+\subsection{Ambiente de implementação}
+Todos os algoritmos foram implementados em Python 3.12. Usou-se apenas a biblioteca NumPy \cite{harris2020} para operações vetoriais e a Matplotlib \cite{hunter2007} para os gráficos; nenhuma biblioteca com implementações prontas dos métodos foi utilizada. Cada rodada $i$ usa a semente $s_0+i$, o que torna os experimentos reprodutíveis. Um conjunto de 38 testes unitários verifica, entre outros pontos, que todo candidato respeita a restrição de caixa, que os operadores do GA geram permutações válidas e que o exemplo da Fig.~1 do enunciado, $\bx=[5\;1\;4\;2\;6\;1\;4\;7]$, tem $h(\bx)=7$ pares em ataque.
+
+\subsection{Problemas contínuos e algoritmos de busca local e global}\label{sec:met-p1}
+As seis funções da primeira parte, com $\bx=(x_1,x_2)$, são:
+\begin{align}
+f_1 &= x_1^2+x_2^2, \label{eq:f1}\\
+f_2 &= e^{-(x_1^2+x_2^2)} + 2e^{-[(x_1-1,7)^2+(x_2-1,7)^2]}, \label{eq:f2}\\
+f_3 &= -20e^{-0,2\sqrt{0,5(x_1^2+x_2^2)}} \nonumber\\
+&\quad - e^{0,5[\cos(2\pi x_1)+\cos(2\pi x_2)]} + 20 + e, \label{eq:f3}\\
+f_4 &= \textstyle\sum_{i=1}^{2}\left[x_i^2-10\cos(2\pi x_i)+10\right], \label{eq:f4}\\
+f_5 &= \tfrac{1}{20}x_1\cos(x_1) + 2e^{-x_1^2-(x_2-1)^2} + 0,01\,x_1x_2, \label{eq:f5}\\
+f_6 &= x_1\sin(4\pi x_1) - x_2\sin(4\pi x_2+\pi) + 1. \label{eq:f6}
+\end{align}
+Minimizam-se $f_1$, $f_3$ (Ackley) e $f_4$ (Rastrigin), com domínios $[-100;\,100]^2$, $[-8;\,8]^2$ e $[-5,12;\,5,12]^2$. Maximizam-se $f_2$, com $x_1\in[-2;\,4]$ e $x_2\in[-2;\,5]$, $f_5$, em $[-10;\,10]^2$, e $f_6$, em $[-1;\,3]^2$. No enunciado, o segundo expoente de \eqref{eq:f2} aparece como $-(x_1-1,7)^2+(x_2-1,7)^2$; lido literalmente, esse termo cresceria sem limite em $x_2$ e não produziria o pico de altura próxima de 2 em $(1,7;\,1,7)$ mostrado no gráfico. Por isso adotou-se a forma \eqref{eq:f2}, coerente com o gráfico.
+
+Os três algoritmos partem de uma solução $\bx_{best}$ e aceitam um candidato $\by$ apenas se ele melhora a função de avaliação. Todo candidato passa pelo teste da restrição de caixa, que o projeta no domínio: $y_j \leftarrow \min(\max(y_j,\ell_j),u_j)$. Eles diferem na geração de candidatos:
+\begin{itemize}
+\item \textbf{HC}: parte do limite inferior do domínio, $\bx_0=\boldsymbol{\ell}$. Os vizinhos são sorteados como $\by\sim\mathcal{U}(\bx_{best}-\varepsilon,\,\bx_{best}+\varepsilon)$, o que garante $|\bx_{best}-\by|\le\varepsilon$ em cada componente. Em cada iteração geram-se até 10 vizinhos, e o primeiro que melhora é aceito.
+\item \textbf{LRS}: parte de $\bx_0\sim\mathcal{U}(\boldsymbol{\ell},\mathbf{u})$ e gera $\by=\bx_{best}+\mathbf{n}$, com $\mathbf{n}\sim\mathcal{N}(\mathbf{0},\sigma^2\mathbf{I})$ e $0<\sigma<1$.
+\item \textbf{GRS}: sorteia $\by\sim\mathcal{U}(\boldsymbol{\ell},\mathbf{u})$ a cada iteração. Embora o enunciado peça o menor $\sigma$ também para o GRS, esse algoritmo não tem tal hiperparâmetro, porque o candidato não depende de $\bx_{best}$.
+\end{itemize}
+Cada execução termina após 1000 iterações ou, antes disso, após $t=100$ iterações consecutivas sem melhoria de $\bx_{best}$.
+
+\textit{Ótimo de referência.} Para $f_1$, $f_3$ e $f_4$ o ótimo é analítico, $f^*=0$ em $(0;\,0)$. Para $f_2$, $f_5$ e $f_6$ ele foi obtido por enumeração em uma grade de $2001\times2001$ pontos, com três refinamentos locais. Os valores encontrados são $f_2^*=2,0031$ em $(1,697;\,1,697)$, $f_5^*=2,0005$ em $(0,015;\,1,000)$ e $f_6^*=6,2524$ em $(2,627;\,2,627)$. Essas referências servem apenas para avaliar os algoritmos.
+
+\textit{Moda e critério de acerto.} Como as variáveis são contínuas, $f(\bx)$ e $\bx$ são arredondados em duas casas decimais antes do cálculo da moda, feito por contagem de frequências. Uma rodada é considerada um \emph{acerto} quando termina na região do ótimo global, isto é, quando $\|\bx_{best}-\bx^*\|_\infty\le0,1$. Um valor de hiperparâmetro \emph{encontra a solução ótima} quando o ótimo global é o resultado mais frequente, isto é, quando ao menos 50\% das rodadas acertam. Um critério baseado apenas em $|\mathrm{moda}(f)-f^*|$ seria injusto em mínimos pontiagudos: na função de Ackley, $f_3<0,01$ exige $\|\bx\|<0,0035$, precisão que um passo fixo dificilmente atinge, mesmo quando a busca já chegou ao ótimo global.
+
+\textit{Protocolo.} Para cada função, testaram-se no HC os valores $\varepsilon\in\{0,01;\allowbreak\,0,05;\allowbreak\,0,1;\allowbreak\,0,2;\allowbreak\,0,3;\allowbreak\,0,5;\allowbreak\,0,75;\allowbreak\,1;\allowbreak\,1,5;\allowbreak\,2;\allowbreak\,3;\allowbreak\,5;\allowbreak\,7,5;\allowbreak\,10;\allowbreak\,15;\allowbreak\,20\}$ e na LRS os valores $\sigma\in\{0,01;\allowbreak\,0,05;\allowbreak\,0,1;\allowbreak\,0,2;\allowbreak\,0,3;\allowbreak\ldots;\allowbreak\,0,9;\allowbreak\,0,99\}$, com 100 rodadas por valor. Escolheu-se o menor valor que encontra a solução ótima ($\varepsilon^*$ ou $\sigma^*$); quando nenhum valor da grade atingiu o critério, escolheu-se o de maior taxa de acerto. Em seguida, cada algoritmo foi executado em $R=100$ rodadas, armazenando-se a solução de cada uma: o HC com o valor sugerido $\varepsilon=0,1$ e com $\varepsilon^*$, a LRS com $\sigma^*$ e o GRS.
+
+\subsection{Problema das oito rainhas com Têmpera Simulada}\label{sec:met-rainhas}
+Cada candidato é um vetor $\bx\in\{1,\ldots,8\}^8$ em que o índice $p$ é a coluna e $x_p$ é a linha da rainha, com uma rainha por coluna. O número de pares em ataque é
+\begin{equation}
+h(\bx)=\sum_{i<j}\mathbf{1}\left[x_i=x_j\ \lor\ |x_i-x_j|=j-i\right],
+\end{equation}
+e a função de aptidão é $f(\bx)=28-h(\bx)$, em que 28 é o número de pares possíveis. Trata-se, portanto, de um problema de \textbf{maximização}, com ótimo $f^*=28$, que corresponde a nenhum par em ataque.
+
+A busca foi projetada nos seguintes pontos:
+\begin{itemize}
+\item \textbf{Temperatura inicial}: $T_0=-\bar{\Delta}/\ln p_0$, em que $\bar{\Delta}$ é a piora média observada em 2000 perturbações a partir de estados aleatórios e $p_0=0,8$ é a probabilidade desejada de aceitar uma piora típica no início. Obteve-se $T_0=8,27$.
+\item \textbf{Decaimento}: geométrico, $T_{k+1}=\alpha T_k$, com $\alpha=0,99$.
+\item \textbf{Perturbação controlada}: sorteia-se uma coluna $c$ e um deslocamento $o\in\{1,\ldots,7\}$, e a rainha passa para a linha $((x_c-1+o)\bmod 8)+1$, sempre diferente da atual. A vizinhança tem apenas $8\times7=56$ estados, e não todo o espaço de $8^8$ arranjos.
+\item \textbf{Aceitação}: com $\Delta=f(\by)-f(\bx)$, o candidato é aceito se $\Delta\ge0$ ou, caso contrário, com probabilidade $e^{\Delta/T}$.
+\item \textbf{Parada}: 5000 iterações ou $f(\bx)=28$.
+\end{itemize}
+Para encontrar as 92 soluções, a SA foi executada repetidamente, com uma nova semente por execução, até que o conjunto de soluções distintas chegasse a 92. Registraram-se o número de execuções, as execuções sem ótimo, as repetidas, as iterações, as avaliações de $f$ e o tempo. Esse procedimento completo foi repetido 10 vezes com sementes diferentes. As soluções encontradas foram conferidas contra a enumeração exaustiva das $8!$ permutações, usada apenas como verificação.
+
+\subsection{Caixeiro-viajante 3D com Algoritmo Genético}\label{sec:met-tsp}
+O arquivo \texttt{CaixeiroGruposGA.csv} contém a origem do drone, $\mathbf{o}=(0;\,0;\,0)$, e quatro regiões com 40 pontos cada. Adotou-se $N_{pontos}=40$ por região, valor que satisfaz $30<N_{pontos}<60$, o que resulta em $k=160$ pontos a visitar. Cada indivíduo é uma permutação $\pi$ de $\{1,\ldots,k\}$; a origem fica fixa no início e no fim da rota e não faz parte do cromossomo. O custo é a distância euclidiana total da rota fechada:
+\begin{equation}
+\Psi(\pi)=d(\mathbf{o},\mathbf{p}_{\pi_1})+\sum_{i=1}^{k-1}d(\mathbf{p}_{\pi_i},\mathbf{p}_{\pi_{i+1}})+d(\mathbf{p}_{\pi_k},\mathbf{o}).
+\end{equation}
+
+A população tem $N=100$ indivíduos, com no máximo 5000 gerações. Os operadores são:
+\begin{itemize}
+\item \textbf{Seleção por torneio}: em cada torneio sorteiam-se $k_t=5$ indivíduos, e vence o de menor $\Psi$ \cite{miller1995}. Em testes preliminares com elitismo, $k_t=3$ chegou a $\Psi\approx4050$ após 5000 gerações, contra $\Psi\approx3100$--$3400$ com $k_t=5$.
+\item \textbf{Recombinação} (com probabilidade 0,9): uma variação da recombinação de dois pontos, semelhante ao \textit{order crossover} \cite{davis1985}. Sorteiam-se cortes $a<b$; a seção $[a,b)$ do pai 1 é propagada para o filho 1 nas mesmas posições, e as demais posições são completadas, da esquerda para a direita, com os genes do pai 2 na ordem em que aparecem, sem repetição. O filho 2 é gerado de forma simétrica. Por exemplo, com $\mathbf{p}_1=(1;\,\ldots;\,8)$, $\mathbf{p}_2=(8;\,\ldots;\,1)$, $a=2$ e $b=5$, obtém-se $\mathbf{c}_1=(8;\,7;\,3;\,4;\,5;\,6;\,2;\,1)$.
+\item \textbf{Mutação por troca}: cada gene da prole, com probabilidade de 1\%, é trocado com outro gene sorteado do mesmo cromossomo, o que dá em média 1,6 troca por filho. Essa leitura segue o GA canônico, em que a probabilidade de mutação vale por gene. A leitura alternativa, de 1\% por indivíduo, também foi implementada e avaliada.
+\item \textbf{Elitismo}: os $N_e$ melhores indivíduos da geração corrente substituem os $N_e$ piores filhos.
+\end{itemize}
+
+\textit{Critério de parada --- decisão de projeto.} O enunciado determina que o GA pare ao atingir o máximo de gerações ou quando a função custo atingir seu valor ótimo aceitável, segundo a regra descrita no slide 31/61 do material da disciplina. Como não foi possível consultar a regra exata desse slide, optou-se por implementar as três interpretações possíveis de ``ótimo aceitável''. O GA encerra quando \emph{qualquer} uma delas é satisfeita, e o máximo de gerações é mantido como garantia de término:
+\begin{enumerate}
+\item \textbf{estagnação do melhor}: 150 gerações sem melhoria do melhor custo;
+\item \textbf{convergência da população}: ao menos 90\% dos indivíduos com o mesmo custo;
+\item \textbf{limiar de custo}: $\Psi_{best}\le(1+\delta)\,\Psi_{ref}$, com $\delta=0,10$.
+\end{enumerate}
+O custo de referência $\Psi_{ref}$ é o menor custo obtido em cinco execuções de calibração do próprio GA, com $N_e=5$ e todo o orçamento de 5000 gerações. Os custos obtidos foram 3430, 3000, 3132, 2830 e 3299, de modo que $\Psi_{ref}=2829,98$ e o limiar é $3112,98$. O critério que encerrou cada execução é registrado no log e nas tabelas de resultado.
+
+\textit{Protocolo.} Foram feitas 30 execuções para cada $N_e\in\{0;\,2;\,5\}$ e 30 para a variante com $N_e=2$ e mutação de 1\% por indivíduo. Considera-se que uma execução obteve uma solução aceitável na geração em que algum critério foi satisfeito. A moda dessas gerações é calculada em faixas de 250 gerações.
+
+\subsection{Comparação entre GA não canônico e Têmpera Simulada}\label{sec:met-cmp}
+A função da última parte é
+\begin{equation}
+f(\bx)=10n+\sum_{i=1}^{n}\left[x_i^2-10\cos(\pi x_i)\right],\qquad n=50,
+\label{eq:rastpi}
+\end{equation}
+implementada exatamente como no enunciado, com $\cos(\pi x_i)$. O enunciado não informa o domínio; adotou-se o usual da função de Rastrigin, $x_i\in[-5,12;\,5,12]$. O mínimo global é $f=0$ em $\bx=\mathbf{0}$, e os mínimos locais ficam próximos dos inteiros pares, a duas unidades de distância uns dos outros.
+
+\textit{GA não canônico.} Cada indivíduo é um vetor real. A população inicial é uniforme, e a seleção é feita por torneio com $k_t=3$. A recombinação SBX \cite{deb1995}, com $\eta=1$, é aplicada a cada par com probabilidade 0,9, e cada gene participa com probabilidade 0,5. Com $u\sim\mathcal{U}(0;\,1)$,
+\begin{equation}
+\beta=\begin{cases}(2u)^{1/(\eta+1)}, & u\le0,5,\\[2pt] \left[2(1-u)\right]^{-1/(\eta+1)}, & u>0,5,\end{cases}
+\end{equation}
+e os filhos são
+\begin{equation}
+c_{1,2}=\tfrac{1}{2}\left[(1\pm\beta)\,p_1+(1\mp\beta)\,p_2\right],
+\end{equation}
+o que preserva a média dos pais. A mutação gaussiana soma $\mathcal{N}(0,\sigma_m^2)$ a cada gene com probabilidade $p_m=1/n$, com $\sigma_m=1$. Em testes preliminares, valores de $\sigma_m$ entre 0,05 e 0,5 resultaram em $f$ entre 53 e 239 após 1000 gerações, pois passos curtos não atravessam as barreiras entre mínimos; com $\sigma_m=1$ obteve-se $f\approx0,1$--$0,7$. Usa-se elitismo com $N_e=2$, e a execução termina após $G=1000$ gerações ou quando $f\le10^{-6}$.
+
+\textit{Têmpera Simulada contínua.} A SA é o método de baixo custo de memória escolhido para a comparação, pois armazena apenas a solução corrente, o candidato e a melhor solução. Usa-se uma vizinhança por coordenada, como na SA contínua de Corana \textit{et al.} \cite{corana1987}: $\by=\bx+\sigma z\,\mathbf{e}_j$, com $j$ sorteado, $z\sim\mathcal{N}(0;\,1)$ e $\sigma=1$. A aceitação segue o critério de Metropolis. A temperatura inicial é estimada como na Seção~\ref{sec:met-rainhas}, a partir de 100 vizinhos, e o resfriamento é geométrico, com $\alpha=(10^{-4})^{1/B}$, de modo que $T$ chega a $10^{-4}T_0$ ao final do orçamento de $B$ avaliações. Para referência, avaliou-se também a vizinhança completa, $\by=\bx+\mathcal{N}(\mathbf{0},\sigma^2\mathbf{I})$, com $\sigma=0,1$, o melhor valor entre $\{0,01;\,0,03;\,0,1;\,0,3\}$ nos testes preliminares.
+
+\textit{Protocolo.} (1) Para o tamanho da população, $N\in\{10;\,20;\,50;\,100;\,200;\,400\}$, com $G=1000$ e 20 rodadas por valor. O tamanho escolhido, $N^*$, é o mais próximo do ponto ideal no plano formado pelo $\log_{10}$ da mediana de $f$ final e pelo tempo médio de execução, ambos normalizados em $[0;\,1]$. (2) O GA com $N^*$ é comparado à SA com o mesmo orçamento, $B=N^*(G+1)$ avaliações, em 30 rodadas por método.
+
+% =====================================================================
+\section{Resultados e discussão}\label{sec:resultados}
+% =====================================================================
+\begin{table*}[!t]
+\caption{Parte 1: moda das soluções em 100 rodadas por algoritmo. O acerto é $\|\bx-\bx^*\|_\infty\le0,1$.}
+\label{tab:p1}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrrcrr}
+\toprule
+Problema (ótimo de referência) & Algoritmo & Hiperparâmetro & Moda de $f$ & Freq. & Moda de $\bx$ & Acerto (\%) & $f$ médio $\pm$ dp \\
+\midrule
+\multirow{4}{*}{$f_1$, mín.: $f^*=0$ em $(0;\,0)$}
+ & HC & $\varepsilon=0,1$ & 9110,67 & 1 & $(-66,07;\,-66,00)$ & 0 & $8890\pm197$ \\
+ & HC & $\varepsilon^*=0,5$ & 0,00 & 100 & $(0,01;\,0,00)$ & 100 & $0,0002\pm0,0002$ \\
+ & LRS & $\sigma^*=0,3$ & 0,00 & 95 & $(0,00;\,0,00)$ & 97 & $1,83\pm11,48$ \\
+ & GRS & --- & 20,37 & 1 & $(-3,57;\,-2,76)$ & 0 & $79,62\pm95,15$ \\
+\midrule
+\multirow{4}{*}{$f_2$, máx.: $f^*=2,0031$ em $(1,697;\,1,697)$}
+ & HC & $\varepsilon=0,1$ & 1,01 & 100 & $(0,01;\,0,01)$ & 0 & $1,006\pm0,000$ \\
+ & HC & $\varepsilon^*=1,5$ & 2,00 & 90 & $(1,70;\,1,70)$ & 100 & $2,000\pm0,004$ \\
+ & LRS & $\sigma^*=0,01$ & 2,00 & 54 & $(1,70;\,1,70)$ & 54 & $1,560\pm0,490$ \\
+ & GRS & --- & 1,93 & 11 & $(1,99;\,1,36)$ & 11 & $1,857\pm0,137$ \\
+\midrule
+\multirow{4}{*}{$f_3$ (Ackley), mín.: $f^*=0$ em $(0;\,0)$}
+ & HC & $\varepsilon=0,1$ & 15,96 & 100 & $(-7,99;\,-7,99)$ & 0 & $15,96\pm0,00$ \\
+ & HC & $\varepsilon^*=1$ & 0,02 & 13 & $(0,00;\,-0,01)$ & 100 & $0,085\pm0,067$ \\
+ & LRS & $\sigma^*=0,4$ & 0,07 & 9 & $(-0,02;\,-0,01)$ & 81 & $2,40\pm4,68$ \\
+ & GRS & --- & 2,60 & 3 & $(-0,29;\,-0,22)$ & 5 & $2,88\pm1,16$ \\
+\midrule
+\multirow{4}{*}{$f_4$ (Rastrigin), mín.: $f^*=0$ em $(0;\,0)$}
+ & HC & $\varepsilon=0,1$ & 49,75 & 97 & $(-4,98;\,-4,97)$ & 0 & $49,75\pm0,00$ \\
+ & HC & $\varepsilon^*=1$ & 0,01 & 9 & $(-0,01;\,0,00)$ & 93 & $0,20\pm0,28$ \\
+ & LRS & $\sigma^*=0,6^{\dagger}$ & 1,01 & 2 & $(0,95;\,-0,04)$ & 24 & $2,64\pm2,71$ \\
+ & GRS & --- & 6,27 & 2 & $(0,07;\,-0,99)$ & 9 & $4,70\pm2,61$ \\
+\midrule
+\multirow{4}{*}{$f_5$, máx.: $f^*=2,0005$ em $(0,015;\,1,000)$}
+ & HC & $\varepsilon=0,1$ & 1,44 & 100 & $(-9,73;\,-10,00)$ & 0 & $1,437\pm0,000$ \\
+ & HC & $\varepsilon^*=15^{\dagger}$ & 1,44 & 20 & $(-9,74;\,-10,00)$ & 8 & $1,712\pm0,192$ \\
+ & LRS & $\sigma^*=0,5^{\dagger}$ & 0,53 & 49 & $(-3,91;\,-10,00)$ & 11 & $0,921\pm0,519$ \\
+ & GRS & --- & 1,42 & 5 & $(-9,69;\,-8,91)$ & 3 & $1,404\pm0,279$ \\
+\midrule
+\multirow{4}{*}{$f_6$, máx.: $f^*=6,2524$ em $(2,627;\,2,627)$}
+ & HC & $\varepsilon=0,1$ & 1,00 & 100 & $(-1,00;\,-1,00)$ & 0 & $1,00\pm0,00$ \\
+ & HC & $\varepsilon^*=1,5$ & 6,18 & 5 & $(2,63;\,2,62)$ & 70 & $5,70\pm0,77$ \\
+ & LRS & $\sigma^*=0,8^{\dagger}$ & 3,90 & 3 & $(2,12;\,2,66)$ & 20 & $4,81\pm0,84$ \\
+ & GRS & --- & 5,50 & 4 & $(2,64;\,2,16)$ & 22 & $4,99\pm0,59$ \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^{\dagger}$Nenhum valor da grade fez do ótimo global o resultado mais frequente; foi escolhido o de maior taxa de acerto.}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{p1_sweep_hc.png}
+\caption{Varredura de $\varepsilon$ no HC: porcentagem de rodadas, entre 100, que terminam na região do ótimo global. A linha pontilhada marca 50\%, e a tracejada, o valor escolhido.}
+\label{fig:sweep-hc}
+\end{figure*}
+
+\subsection{Parte 1: Subida de Encosta, LRS e GRS}
+A Tabela~\ref{tab:p1} reúne a moda das soluções de cada algoritmo, e as Figs.~\ref{fig:sweep-hc} e \ref{fig:sweep-lrs} mostram as varreduras de hiperparâmetros.
+
+\textit{HC com $\varepsilon=0,1$.} Com o valor sugerido no enunciado, o HC não encontrou o ótimo global em nenhuma das seis funções. Em $f_1$, partindo de $(-100;\,-100)$, seriam necessárias 1000 iterações de deslocamento máximo para chegar à origem; como os passos são aleatórios, a busca termina em média em $f=8890$, perto de $(-66;\,-66)$, sempre por esgotar as 1000 iterações. Nas demais funções, o ponto inicial fica na bacia de atração de um ótimo local, e a moda tem frequência alta justamente nesses ótimos locais. Em $f_2$, o HC sobe o pico secundário em $(0;\,0)$, com $f=1,01$ em 100\% das rodadas. Em $f_3$ e $f_4$, ele para no mínimo local do canto, com $f=15,96$ e $f=49,75$. Em $f_5$, fica no máximo local próximo de $(-10;\,-10)$, com $f=1,44$. Em $f_6$, o próprio canto $(-1;\,-1)$ é um máximo local, e todas as execuções terminam por parada antecipada após exatamente 100 iterações. Esse comportamento mostra que a moda pode ser alta e, ainda assim, apontar para um ótimo local.
+
+\textit{Menor abertura $\varepsilon^*$.} A varredura (Fig.~\ref{fig:sweep-hc}) indica $\varepsilon^*=0,5$ para $f_1$, 1,5 para $f_2$, 1 para $f_3$ e $f_4$ e 1,5 para $f_6$. Nesses valores, de 70\% a 100\% das rodadas terminam no ótimo global. Em todas as funções, a curva tem a forma de uma janela. Valores pequenos não permitem atravessar as barreiras entre bacias. Valores grandes demais também degradam o resultado, pois, à medida que $\varepsilon$ cresce, a fração de vizinhos que melhoram a solução diminui e a parada antecipada ocorre antes que a busca refine a solução. Em $f_1$, por exemplo, o acerto cai de 100\% com $\varepsilon=1,5$ para 52\% com $\varepsilon=5$ e para 6\% com $\varepsilon=20$.
+
+A função $f_5$ é o caso mais difícil para o HC. Partindo do canto inferior, o pico global em $(0,015;\,1)$ só entra no alcance da vizinhança quando $\varepsilon\gtrsim10$. Com $\varepsilon=15$, 79\% das rodadas escapam do máximo local e terminam a menos de 0,5 do pico (Fig.~\ref{fig:sol-f5}), mas apenas 8\% chegam a menos de 0,1: com uma caixa de vizinhança tão larga, a busca não consegue refinar a solução antes da parada antecipada. Nenhum valor da grade satisfaz, portanto, o critério de acerto.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{p1_sweep_lrs.png}
+\caption{Varredura de $\sigma$ na LRS: porcentagem de rodadas, entre 100, que terminam na região do ótimo global.}
+\label{fig:sweep-lrs}
+\end{figure*}
+
+\textit{LRS.} O menor desvio-padrão que encontra o ótimo é $\sigma^*=0,3$ em $f_1$, com 97\% de acerto, e $\sigma^*=0,4$ em $f_3$, com 81\% (Fig.~\ref{fig:sweep-lrs}). Em $f_1$, valores menores não percorrem a distância até a origem dentro de 1000 iterações. Em $f_2$, o acerto praticamente não depende de $\sigma$ (55\% a 79\%), porque o resultado é determinado pelo ponto inicial: a LRS acerta quando o sorteio inicial cai na bacia do pico principal. Por isso o menor valor testado, $\sigma=0,01$, já satisfaz o critério. Nas funções muito multimodais, $f_4$, $f_5$ e $f_6$, nenhum $\sigma<1$ levou o ótimo global à maioria das rodadas, com acertos de no máximo 31\%, 13\% e 30\%. Os mínimos da Rastrigin estão a uma unidade de distância e os máximos de $f_6$ a cerca de 0,5, de modo que, com $\sigma<1$, a LRS fica presa na bacia em que começou.
+
+\textit{GRS.} O GRS não tende a nenhum ponto. A moda de $f$ tem frequência de 1 a 11 em 100, e as soluções se espalham ao redor do ótimo (Figs.~\ref{fig:sol-f3} e \ref{fig:sol-f5}). Com a parada antecipada de $t=100$, cada execução usa cerca de 180 avaliações, e a precisão final é baixa: em $f_1$, por exemplo, $f$ médio é 79,6. Em compensação, o GRS não fica preso perto do ponto inicial. Em $f_6$, ele acerta tanto quanto a LRS (22\% contra 20\%), e em $f_5$ 31\% das rodadas terminam a menos de 0,5 do pico global, contra 13\% da LRS.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{p1_solucoes_f3.png}
+\caption{Função de Ackley ($f_3$): soluções finais das 100 rodadas de cada algoritmo sobre as curvas de nível; a estrela marca o ótimo global.}
+\label{fig:sol-f3}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{p1_solucoes_f5.png}
+\caption{Função $f_5$: soluções finais das 100 rodadas. O HC com $\varepsilon=0,1$ fica no máximo local do canto, enquanto com $\varepsilon=15$ a maior parte das rodadas chega ao pico global, porém com baixa precisão.}
+\label{fig:sol-f5}
+\end{figure*}
+
+\subsection{Parte 2.1: oito rainhas}
+Com a semente usada, a primeira execução da SA esgotou as 5000 iterações em $\bx=[4\;1\;8\;6\;3\;2\;7\;5]$, com $f=27$, ou seja, um único par em ataque. Esse desfecho ocorre em cerca de 3\% das execuções: a temperatura cai rapidamente, com $\alpha=0,99$ e $T<0,1$ após cerca de 440 iterações, e a busca passa a aceitar apenas movimentos que não pioram, podendo ficar presa em um platô. Nas demais execuções a SA chega a $f=28$ em cerca de 1000 iterações. A Fig.~\ref{fig:tabuleiro} mostra uma das soluções válidas.
+
+\begin{table}[!t]
+\caption{Custo para encontrar as 92 soluções: média $\pm$ desvio-padrão de 10 repetições}
+\label{tab:rainhas}
+\centering
+\footnotesize
+\begin{tabular}{lr}
+\toprule
+Métrica & Valor \\
+\midrule
+Execuções da SA & $535\pm150$ \\
+Execuções sem atingir $f=28$ & $16,4\pm5,9$ \\
+Execuções que repetiram uma solução & $427\pm145$ \\
+Avaliações de $f$ & $(5,36\pm1,43)\times10^{5}$ \\
+Avaliações por solução distinta & $5830\pm1550$ \\
+Fração de $8^8=16\,777\,216$ & $(3,2\pm0,9)\%$ \\
+Tempo (s) & $2,62\pm0,74$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Tabela~\ref{tab:rainhas} resume o custo da busca pelas 92 soluções, e a Fig.~\ref{fig:distintas} mostra a curva de soluções distintas acumuladas em uma das repetições. As 92 soluções foram encontradas em todas as repetições e conferem com a enumeração exaustiva. Em média, foram necessárias 535 execuções da SA e $5,4\times10^5$ avaliações de $f$, o que equivale a cerca de 3\% das $8^8$ avaliações de uma busca exaustiva com uma rainha por coluna, e a uma fração ínfima dos 4\,426\,165\,368 arranjos sem essa restrição. O custo é dominado pelas repetições (80\% das execuções), comportamento típico do problema do colecionador de cupons. Se cada solução fosse igualmente provável, seriam esperadas $92\,H_{92}\approx470$ execuções bem-sucedidas; observaram-se cerca de 519, o que indica que algumas soluções são alcançadas com menor probabilidade. A curva da Fig.~\ref{fig:distintas} cresce rapidamente até cerca de 85 soluções e depois avança em degraus cada vez mais espaçados.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.62\columnwidth]{q_tabuleiro.png}
+\caption{Uma das 92 soluções encontradas pela SA ($f=28$). As colunas são numeradas da esquerda para a direita e as linhas de baixo para cima.}
+\label{fig:tabuleiro}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{q_solucoes_distintas.png}
+\caption{Soluções distintas acumuladas em função do número de execuções da SA (primeira repetição: 570 execuções).}
+\label{fig:distintas}
+\end{figure}
+
+\subsection{Parte 2.2: caixeiro-viajante 3D}
+Uma rota aleatória sobre os 160 pontos custa cerca de $1,5\times10^4$. A Tabela~\ref{tab:tsp} resume as 30 execuções de cada configuração, e as Figs.~\ref{fig:tsp-conv} a \ref{fig:tsp-rota} mostram a convergência, as gerações de parada e a melhor rota.
+
+\begin{table*}[!t]
+\caption{TSP 3D: 30 execuções por configuração ($N=100$, torneio $k_t=5$, máximo de 5000 gerações). Limiar aceitável $=3112,98$.}
+\label{tab:tsp}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrcrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Custo $\Psi$ final} & Moda da geração & Geração & \multicolumn{4}{c}{Execuções encerradas por} & Tempo \\
+\cmidrule(lr){2-4}\cmidrule(lr){7-10}
+Configuração & Melhor & Média $\pm$ dp & Mediana & de parada (freq.) & média & Estagn. & Converg. & Limiar & Máx. ger. & médio (s) \\
+\midrule
+$N_e=0$ & 3290 & $6509\pm1225$ & 7004 & [250, 500) (16) & 549 & 30 & 0 & 0 & 0 & 0,67 \\
+$N_e=2$ & 3066 & $3269\pm187$ & 3207 & [5000, 5250) (9) & 3958 & 12 & 0 & 9 & 9 & 4,09 \\
+$N_e=5$ & \textbf{3034} & $3314\pm221$ & 3249 & [3500, 3750) (6) & 3170 & 20 & 0 & 10 & 0 & 3,78 \\
+$N_e=2$, mutação 1\% por indivíduo & 6568 & $8166\pm726$ & 8209 & [0, 250) (30) & 48 & 0 & 30 & 0 & 0 & 0,12 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textit{Elitismo.} O elitismo mostrou-se indispensável. Sem ele ($N_e=0$), o melhor indivíduo pode ser perdido de uma geração para a seguinte, pois a mutação de 1\% por gene altera em média 1,6 posição por filho e a recombinação desfaz rotas boas. O melhor custo da população oscila e piora (Fig.~\ref{fig:tsp-pop}), e todas as 30 execuções terminam por estagnação, com custo médio de 6509, o dobro do obtido com elitismo. Com $N_e=2$ ou $N_e=5$, o melhor da população nunca piora e o custo médio cai para cerca de 3300. Os dois valores alcançam qualidade semelhante, mas $N_e=5$ chega mais cedo a uma solução aceitável: a geração média de parada é 3170, contra 3958 com $N_e=2$, e nenhuma execução com $N_e=5$ precisou do limite de 5000 gerações. Recomenda-se, portanto, um pequeno grupo de elite, entre 2\% e 5\% da população.
+
+\textit{Moda de gerações e critérios de parada.} Com $N_e=5$, a moda da geração em que se obtém uma solução aceitável é a faixa [3500, 3750), com 6 das 30 execuções. A distribuição, porém, é larga, entre cerca de 1500 e 4750 gerações (Fig.~\ref{fig:tsp-hist}). Com $N_e=2$, o desfecho mais frequente foi atingir o máximo de 5000 gerações, com 9 execuções. Entre os critérios de ``ótimo aceitável'', o limiar de custo encerrou de 9 a 10 execuções nas configurações com elitismo, e a estagnação encerrou as demais. A convergência da população nunca foi atingida com a mutação por gene, pois ela mantém a diversidade.
+
+\textit{Interpretação da mutação.} Com 1\% de mutação por indivíduo, a população perde a diversidade em poucas gerações: todas as execuções param por convergência da população, em média na geração 48, com custo de 8166. Esse resultado justifica a leitura por gene adotada e mostra que, nesse cenário, o critério de convergência funciona como detector de convergência prematura.
+
+\textit{Qualidade da rota.} A melhor rota, com $\Psi=3034$ e $N_e=5$ (Fig.~\ref{fig:tsp-rota}), percorre as quatro regiões em sequência, mas ainda apresenta cruzamentos dentro de cada região. Trata-se de uma solução subótima, como pede o enunciado. A recombinação de dois pontos preserva posições absolutas, e não adjacências entre cidades, e a mutação por troca é pouco eficiente para desfazer cruzamentos, o que explica a convergência lenta: o custo ainda diminuía após 5000 gerações.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tsp_convergencia_elitismo.png}
+\caption{Melhor custo já encontrado por geração: média e faixa interquartil de 30 execuções para cada $N_e$.}
+\label{fig:tsp-conv}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tsp_melhor_populacao.png}
+\caption{Melhor custo da população corrente (média de 30 execuções). Sem elitismo, o melhor indivíduo pode ser perdido entre gerações.}
+\label{fig:tsp-pop}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{tsp_geracoes_parada.png}
+\caption{Geração em que cada execução atingiu um critério de parada, em faixas de 250 gerações.}
+\label{fig:tsp-hist}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{tsp_melhor_rota.png}
+\caption{Melhor rota encontrada ($N_e=5$, $\Psi=3034$). A origem, em preto, é o início e o fim da rota.}
+\label{fig:tsp-rota}
+\end{figure}
+
+\subsection{Parte 2.3: GA não canônico e Têmpera Simulada}
+\textit{Tamanho da população.} A Tabela~\ref{tab:pop} e a Fig.~\ref{fig:pop} mostram o efeito de $N$ com $G=1000$ gerações fixas. Populações pequenas ($N=10$ e $N=20$) têm pouca diversidade e poucas avaliações, e terminam com $f$ médio de 18,7 e 3,9. Com $N=50$ e $N=100$ obtêm-se os melhores resultados, com $f\approx0,22$. Para $N\ge200$ o resultado volta a piorar, com $f=0,66$ e $1,64$: com o mesmo número de gerações, uma população maior ainda não concentrou a busca, e o custo cresce linearmente com $N$. O critério de equilíbrio escolheu $N^*=50$, que tem a mesma qualidade de $N=100$ pela metade do custo.
+
+\begin{table}[!t]
+\caption{GA não canônico: efeito do tamanho da população ($G=1000$, 20 rodadas por valor)}
+\label{tab:pop}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $f$ médio $\pm$ dp & Mediana & Avaliações & Tempo (s) \\
+\midrule
+10 & $18,68\pm6,39$ & 18,14 & 10\,010 & 0,08 \\
+20 & $3,86\pm2,84$ & 4,40 & 20\,020 & 0,14 \\
+\textbf{50} & $\mathbf{0,24\pm0,13}$ & \textbf{0,22} & 50\,050 & 0,26 \\
+100 & $0,22\pm0,12$ & 0,20 & 100\,100 & 0,39 \\
+200 & $0,66\pm0,37$ & 0,60 & 200\,200 & 0,63 \\
+400 & $1,64\pm1,31$ & 1,02 & 400\,400 & 1,13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{cmp_populacao.png}
+\caption{Equilíbrio entre resultado (esquerda) e custo computacional (direita) em função do tamanho da população; a linha tracejada marca $N^*=50$.}
+\label{fig:pop}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{GA ($N=50$) e SA com o mesmo orçamento de 50\,050 avaliações (30 rodadas por método). SA-coord.: vizinhança por coordenada; SA-compl.: vizinhança completa.}
+\label{tab:ga-sa}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{$f$ final} & Tempo & Mem. \\
+\cmidrule(lr){2-4}
+Método & Média $\pm$ dp & Mediana & Melhor & (s) & (kB) \\
+\midrule
+GA & $0,316\pm0,325$ & 0,242 & 0,067 & 0,16 & 39,8 \\
+SA-coord. & $0,253\pm0,061$ & 0,238 & 0,151 & 0,51 & 1,2 \\
+SA-compl. & $187,9\pm34,3$ & 186,9 & 123,5 & 0,65 & 1,2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{GA e SA com o mesmo orçamento.} Com 50\,050 avaliações, o GA e a SA com vizinhança por coordenada atingem medianas praticamente iguais, 0,242 e 0,238 (Tabela~\ref{tab:ga-sa}). O GA encontrou a melhor solução isolada ($f=0,067$), mas é menos consistente: o desvio-padrão é 0,325 e o pior resultado chega a 1,87, enquanto a SA tem desvio de 0,061 e pior resultado de 0,42. Ao longo da busca (Fig.~\ref{fig:ga-sa}), o GA progride mais rápido nas primeiras 20 mil avaliações. Depois disso a SA passa à frente, à medida que a temperatura cai, e as duas curvas se encontram ao final do orçamento. Perto da origem, $f\approx(1+5\pi^2)\sum_i x_i^2\approx50,3\sum_i x_i^2$; assim, $f\approx0,24$ corresponde a um desvio médio de cerca de 0,01 por coordenada. Esse resíduo vem do passo fixo, $\sigma_m=\sigma=1$, dos dois métodos. Em memória, a SA guarda três vetores de 50 números reais (1,2 kB), e o GA guarda as populações de pais e filhos (39,8 kB), cerca de 34 vezes mais. Em tempo de relógio, o GA foi mais rápido (0,16 s contra 0,51 s), porque avalia a população inteira de forma vetorizada, enquanto a SA avalia um candidato por vez. Por fim, a escolha da vizinhança é decisiva para a SA em 50 dimensões: perturbando todas as coordenadas ao mesmo tempo, quase todo candidato piora, e a busca termina em $f\approx188$. Ressalta-se que a separabilidade da função \eqref{eq:rastpi} favorece a vizinhança por coordenada.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{cmp_ga_sa.png}
+\caption{Melhor $f$ já encontrado em função do número de avaliações: mediana e faixa interquartil de 30 rodadas, em escala logarítmica.}
+\label{fig:ga-sa}
+\end{figure}
+
+% =====================================================================
+\section{Conclusões}\label{sec:conclusoes}
+% =====================================================================
+Os experimentos confirmaram o papel do tamanho do passo nos métodos de busca local. Partindo do limite inferior do domínio, o HC com $\varepsilon=0,1$ ficou preso em ótimos locais, ou não chegou ao ótimo, em todas as seis funções, embora com moda de alta frequência; a moda, portanto, indica estabilidade, e não otimalidade. As menores aberturas que levam ao ótimo global ficaram entre 0,5 e 1,5, e valores muito maiores voltam a degradar a precisão. A LRS, limitada a $\sigma<1$, só encontrou o ótimo de forma consistente nas funções com poucas bacias, e o GRS explorou bem o domínio, mas sem precisão. A função $f_5$, cujo ótimo está longe do ponto inicial do HC, não foi resolvida de forma consistente por nenhum dos três métodos.
+
+A Têmpera Simulada, com temperatura inicial estimada, resfriamento geométrico e perturbação de uma única rainha, resolveu o problema das oito rainhas em cerca de 97\% das execuções e encontrou as 92 soluções com cerca de 3\% das avaliações de uma busca exaustiva. A maior parte desse custo vem de reencontrar soluções já conhecidas.
+
+No caixeiro-viajante 3D, o GA produziu rotas subótimas, com custo cerca de 4,5 vezes menor que o de uma rota aleatória. O elitismo foi indispensável, e a mutação de 1\% aplicada por gene evitou a convergência prematura observada com 1\% por indivíduo. Como a regra do slide 31/61 não pôde ser consultada, o critério de ``ótimo aceitável'' foi implementado em três interpretações: estagnação do melhor, convergência da população e limiar de custo. Essa decisão de projeto permitiu registrar qual condição encerrou cada execução. Na parte 2.3, o GA não canônico com $N=50$ e a SA por coordenada obtiveram a mesma mediana com o mesmo orçamento; o GA foi mais rápido por ser vetorizado e a SA, mais consistente e muito mais econômica em memória.
+
+Como trabalhos futuros, sugerem-se operadores que preservem adjacências no TSP, como a recombinação de arestas e a busca local 2-opt, passos adaptativos no HC e na LRS e mutação autoadaptativa no GA real, o que reduziria o resíduo final observado.
+
+% =====================================================================
+\begin{thebibliography}{00}
+\bibitem{russell2020} S. Russell and P. Norvig, \textit{Artificial Intelligence: A Modern Approach}, 4th ed. Hoboken, NJ: Pearson, 2020.
+\bibitem{kirkpatrick1983} S. Kirkpatrick, C. D. Gelatt, and M. P. Vecchi, ``Optimization by simulated annealing,'' \textit{Science}, vol. 220, no. 4598, pp. 671--680, 1983.
+\bibitem{metropolis1953} N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, and E. Teller, ``Equation of state calculations by fast computing machines,'' \textit{J. Chem. Phys.}, vol. 21, no. 6, pp. 1087--1092, 1953.
+\bibitem{solis1981} F. J. Solis and R. J.-B. Wets, ``Minimization by random search techniques,'' \textit{Math. Oper. Res.}, vol. 6, no. 1, pp. 19--30, 1981.
+\bibitem{holland1975} J. H. Holland, \textit{Adaptation in Natural and Artificial Systems}. Ann Arbor, MI: Univ. of Michigan Press, 1975.
+\bibitem{goldberg1989} D. E. Goldberg, \textit{Genetic Algorithms in Search, Optimization, and Machine Learning}. Reading, MA: Addison-Wesley, 1989.
+\bibitem{deb1995} K. Deb and R. B. Agrawal, ``Simulated binary crossover for continuous search space,'' \textit{Complex Systems}, vol. 9, no. 2, pp. 115--148, 1995.
+\bibitem{ackley1987} D. H. Ackley, \textit{A Connectionist Machine for Genetic Hillclimbing}. Boston, MA: Kluwer, 1987.
+\bibitem{rastrigin1974} L. A. Rastrigin, \textit{Systems of Extremal Control}. Moscow: Nauka, 1974.
+\bibitem{harris2020} C. R. Harris \textit{et al.}, ``Array programming with NumPy,'' \textit{Nature}, vol. 585, pp. 357--362, 2020.
+\bibitem{hunter2007} J. D. Hunter, ``Matplotlib: A 2D graphics environment,'' \textit{Comput. Sci. Eng.}, vol. 9, no. 3, pp. 90--95, 2007.
+\bibitem{miller1995} B. L. Miller and D. E. Goldberg, ``Genetic algorithms, tournament selection, and the effects of noise,'' \textit{Complex Systems}, vol. 9, no. 3, pp. 193--212, 1995.
+\bibitem{davis1985} L. Davis, ``Applying adaptive algorithms to epistatic domains,'' in \textit{Proc. 9th Int. Joint Conf. Artificial Intelligence (IJCAI)}, 1985, pp. 162--164.
+\bibitem{corana1987} A. Corana, M. Marchesi, C. Martini, and S. Ridella, ``Minimizing multimodal functions of continuous variables with the `simulated annealing' algorithm,'' \textit{ACM Trans. Math. Softw.}, vol. 13, no. 3, pp. 262--280, 1987.
+\end{thebibliography}
+
+\end{document}
