@@ -1,0 +1,129 @@
+Problema das 8 rainhas: f(x) = 28 - h(x) -> MAXIMIZAÇÃO (ótimo f = 28, nenhum par em ataque)
+Temperatura inicial T0 = 8.2700 (p0 = 0.8); decaimento geométrico α = 0.99; máx. 5000 iterações
+
+Primeira execução: x = [4, 1, 8, 6, 3, 2, 7, 5]  f = 27  h = 1  iterações = 5000  (máximo de iterações (5000))
+
+Busca pelas 92 soluções — repetição 1/10
+  [ 1/92] execução     1: x = [3, 6, 2, 7, 1, 4, 8, 5]
+  [ 2/92] execução     2: x = [3, 5, 8, 4, 1, 7, 2, 6]
+  [ 3/92] execução     3: x = [3, 6, 8, 1, 4, 7, 5, 2]
+  [ 4/92] execução     4: x = [3, 7, 2, 8, 5, 1, 4, 6]
+  [ 5/92] execução     5: x = [2, 5, 7, 1, 3, 8, 6, 4]
+  [ 6/92] execução     6: x = [5, 3, 1, 6, 8, 2, 4, 7]
+  [ 7/92] execução     7: x = [4, 6, 8, 2, 7, 1, 3, 5]
+  [ 8/92] execução     9: x = [6, 4, 2, 8, 5, 7, 1, 3]
+  [ 9/92] execução    10: x = [3, 6, 4, 1, 8, 5, 7, 2]
+  [10/92] execução    11: x = [4, 1, 5, 8, 2, 7, 3, 6]
+  [11/92] execução    12: x = [4, 6, 1, 5, 2, 8, 3, 7]
+  [12/92] execução    13: x = [2, 7, 3, 6, 8, 5, 1, 4]
+  [13/92] execução    14: x = [4, 2, 7, 3, 6, 8, 5, 1]
+  [14/92] execução    15: x = [7, 2, 6, 3, 1, 4, 8, 5]
+  [15/92] execução    16: x = [6, 2, 7, 1, 4, 8, 5, 3]
+  [16/92] execução    17: x = [5, 7, 2, 4, 8, 1, 3, 6]
+  [17/92] execução    18: x = [2, 6, 1, 7, 4, 8, 3, 5]
+  [18/92] execução    19: x = [3, 1, 7, 5, 8, 2, 4, 6]
+  [19/92] execução    21: x = [6, 3, 1, 7, 5, 8, 2, 4]
+  [20/92] execução    22: x = [4, 2, 7, 5, 1, 8, 6, 3]
+  [21/92] execução    23: x = [3, 6, 2, 5, 8, 1, 7, 4]
+  [22/92] execução    24: x = [7, 4, 2, 8, 6, 1, 3, 5]
+  [23/92] execução    25: x = [5, 3, 1, 7, 2, 8, 6, 4]
+  [24/92] execução    26: x = [4, 7, 5, 2, 6, 1, 3, 8]
+  [25/92] execução    29: x = [3, 7, 2, 8, 6, 4, 1, 5]
+  [26/92] execução    30: x = [4, 2, 8, 6, 1, 3, 5, 7]
+  [27/92] execução    31: x = [2, 8, 6, 1, 3, 5, 7, 4]
+  [28/92] execução    32: x = [5, 1, 8, 4, 2, 7, 3, 6]
+  [29/92] execução    34: x = [5, 2, 6, 1, 7, 4, 8, 3]
+  [30/92] execução    35: x = [6, 2, 7, 1, 3, 5, 8, 4]
+  [31/92] execução    38: x = [2, 5, 7, 4, 1, 8, 6, 3]
+  [32/92] execução    40: x = [4, 8, 5, 3, 1, 7, 2, 6]
+  [33/92] execução    41: x = [5, 7, 1, 3, 8, 6, 4, 2]
+  [34/92] execução    42: x = [3, 5, 7, 1, 4, 2, 8, 6]
+  [35/92] execução    45: x = [5, 2, 4, 7, 3, 8, 6, 1]
+  [36/92] execução    47: x = [8, 2, 4, 1, 7, 5, 3, 6]
+  [37/92] execução    48: x = [6, 4, 7, 1, 8, 2, 5, 3]
+  [38/92] execução    51: x = [6, 3, 7, 2, 8, 5, 1, 4]
+  [39/92] execução    52: x = [5, 1, 4, 6, 8, 2, 7, 3]
+  [40/92] execução    53: x = [4, 2, 8, 5, 7, 1, 3, 6]
+  [41/92] execução    54: x = [2, 4, 6, 8, 3, 1, 7, 5]
+  [42/92] execução    56: x = [2, 7, 5, 8, 1, 4, 6, 3]
+  [43/92] execução    58: x = [3, 8, 4, 7, 1, 6, 2, 5]
+  [44/92] execução    59: x = [7, 4, 2, 5, 8, 1, 3, 6]
+  [45/92] execução    63: x = [4, 6, 8, 3, 1, 7, 5, 2]
+  [46/92] execução    64: x = [4, 2, 5, 8, 6, 1, 3, 7]
+  [47/92] execução    71: x = [7, 3, 1, 6, 8, 5, 2, 4]
+  [48/92] execução    72: x = [1, 7, 5, 8, 2, 4, 6, 3]
+  [49/92] execução    73: x = [6, 3, 1, 8, 5, 2, 4, 7]
+  [50/92] execução    77: x = [5, 3, 8, 4, 7, 1, 6, 2]
+  [51/92] execução    81: x = [2, 6, 8, 3, 1, 4, 7, 5]
+  [52/92] execução    85: x = [8, 2, 5, 3, 1, 7, 4, 6]
+  [53/92] execução    88: x = [4, 8, 1, 3, 6, 2, 7, 5]
+  [54/92] execução    90: x = [3, 5, 2, 8, 6, 4, 7, 1]
+  [55/92] execução    91: x = [4, 8, 1, 5, 7, 2, 6, 3]
+  [56/92] execução    92: x = [7, 2, 4, 1, 8, 5, 3, 6]
+  [57/92] execução    93: x = [6, 4, 1, 5, 8, 2, 7, 3]
+  [58/92] execução    94: x = [5, 7, 4, 1, 3, 8, 6, 2]
+  [59/92] execução    95: x = [6, 1, 5, 2, 8, 3, 7, 4]
+  [60/92] execução    98: x = [4, 1, 5, 8, 6, 3, 7, 2]
+  [61/92] execução    99: x = [6, 8, 2, 4, 1, 7, 5, 3]
+  [62/92] execução   100: x = [7, 5, 3, 1, 6, 8, 2, 4]
+  [63/92] execução   103: x = [5, 7, 2, 6, 3, 1, 4, 8]
+  [64/92] execução   105: x = [4, 7, 1, 8, 5, 2, 6, 3]
+  [65/92] execução   109: x = [6, 4, 7, 1, 3, 5, 2, 8]
+  [66/92] execução   115: x = [6, 3, 7, 4, 1, 8, 2, 5]
+  [67/92] execução   116: x = [6, 3, 7, 2, 4, 8, 1, 5]
+  [68/92] execução   119: x = [5, 8, 4, 1, 7, 2, 6, 3]
+  [69/92] execução   121: x = [6, 3, 1, 8, 4, 2, 7, 5]
+  [70/92] execução   122: x = [3, 6, 2, 7, 5, 1, 8, 4]
+  [71/92] execução   127: x = [1, 5, 8, 6, 3, 7, 2, 4]
+  [72/92] execução   135: x = [8, 3, 1, 6, 2, 5, 7, 4]
+  [73/92] execução   136: x = [4, 7, 3, 8, 2, 5, 1, 6]
+  [74/92] execução   148: x = [5, 7, 2, 6, 3, 1, 8, 4]
+  [75/92] execução   151: x = [8, 4, 1, 3, 6, 2, 7, 5]
+  [76/92] execução   156: x = [3, 6, 8, 1, 5, 7, 2, 4]
+  [77/92] execução   159: x = [5, 8, 4, 1, 3, 6, 2, 7]
+  [78/92] execução   161: x = [5, 1, 8, 6, 3, 7, 2, 4]
+  [79/92] execução   166: x = [3, 5, 2, 8, 1, 7, 4, 6]
+  [80/92] execução   171: x = [7, 1, 3, 8, 6, 4, 2, 5]
+  [81/92] execução   184: x = [4, 7, 5, 3, 1, 6, 8, 2]
+  [82/92] execução   185: x = [5, 7, 1, 4, 2, 8, 6, 3]
+  [83/92] execução   188: x = [5, 2, 8, 1, 4, 7, 3, 6]
+  [84/92] execução   193: x = [7, 3, 8, 2, 5, 1, 6, 4]
+  [85/92] execução   201: x = [3, 6, 8, 2, 4, 1, 7, 5]
+  [86/92] execução   215: x = [1, 7, 4, 6, 8, 2, 5, 3]
+  [87/92] execução   221: x = [6, 3, 5, 8, 1, 4, 2, 7]
+  [88/92] execução   234: x = [4, 2, 7, 3, 6, 8, 1, 5]
+  [89/92] execução   303: x = [3, 6, 4, 2, 8, 5, 7, 1]
+  [90/92] execução   393: x = [6, 3, 5, 7, 1, 4, 2, 8]
+  [91/92] execução   447: x = [1, 6, 8, 3, 7, 4, 2, 5]
+  [92/92] execução   570: x = [5, 2, 4, 6, 8, 3, 1, 7]
+  92 soluções distintas em 570 execuções da SA (13 sem atingir f=28, 465 repetidas) | 569,948 avaliações de f | 2.00s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 2/10
+  92 soluções distintas em 541 execuções da SA (15 sem atingir f=28, 434 repetidas) | 517,016 avaliações de f | 2.60s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 3/10
+  92 soluções distintas em 459 execuções da SA (18 sem atingir f=28, 349 repetidas) | 433,886 avaliações de f | 2.25s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 4/10
+  92 soluções distintas em 713 execuções da SA (26 sem atingir f=28, 595 repetidas) | 730,653 avaliações de f | 3.70s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 5/10
+  92 soluções distintas em 431 execuções da SA (15 sem atingir f=28, 324 repetidas) | 471,346 avaliações de f | 2.40s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 6/10
+  92 soluções distintas em 424 execuções da SA (15 sem atingir f=28, 317 repetidas) | 447,734 avaliações de f | 2.31s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 7/10
+  92 soluções distintas em 502 execuções da SA (9 sem atingir f=28, 401 repetidas) | 480,743 avaliações de f | 2.41s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 8/10
+  92 soluções distintas em 860 execuções da SA (26 sem atingir f=28, 742 repetidas) | 836,444 avaliações de f | 4.16s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 9/10
+  92 soluções distintas em 500 execuções da SA (18 sem atingir f=28, 390 repetidas) | 506,778 avaliações de f | 2.55s | todas válidas: sim
+
+Busca pelas 92 soluções — repetição 10/10
+  92 soluções distintas em 353 execuções da SA (9 sem atingir f=28, 252 repetidas) | 369,376 avaliações de f | 1.81s | todas válidas: sim
+
+Resumo (10 repetições): execuções da SA = 535.3 ± 150, avaliações de f = 5.364e+05 ± 1.43e+05, tempo = 2.62 ± 0.737 s
+Resultados em C:\Users\joaol\GitHub\av3-ia\results\queens

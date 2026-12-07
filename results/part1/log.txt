@@ -1,0 +1,50 @@
+
+=== f1: Esfera (min) — referência f=0.00000 em x=[0. 0.] [analítico]
+  HC : ε* = 0.5 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  LRS: σ* = 0.3 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  HC (ε=0.1)         moda f = 9110.67    (freq   1/100)  moda x = (-66.07, -66.0)  acerto = 0%
+  HC (ε*=0.5)        moda f = 0          (freq 100/100)  moda x = (0.01, 0.0)  acerto = 100%
+  LRS (σ*=0.3)       moda f = 0          (freq  95/100)  moda x = (0.0, 0.0)  acerto = 97%
+  GRS                moda f = 20.37      (freq   1/100)  moda x = (-3.57, -2.76)  acerto = 0%
+
+=== f2: Dois picos gaussianos (max) — referência f=2.00312 em x=[1.6973 1.6973] [grade densa]
+  HC : ε* = 1.5 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  LRS: σ* = 0.01 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  HC (ε=0.1)         moda f = 1.01       (freq 100/100)  moda x = (0.01, 0.01)  acerto = 0%
+  HC (ε*=1.5)        moda f = 2          (freq  90/100)  moda x = (1.7, 1.7)  acerto = 100%
+  LRS (σ*=0.01)      moda f = 2          (freq  54/100)  moda x = (1.7, 1.7)  acerto = 54%
+  GRS                moda f = 1.93       (freq  11/100)  moda x = (1.99, 1.36)  acerto = 11%
+
+=== f3: Ackley (min) — referência f=0.00000 em x=[0. 0.] [analítico]
+  HC : ε* = 1 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  LRS: σ* = 0.4 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  HC (ε=0.1)         moda f = 15.96      (freq 100/100)  moda x = (-7.99, -7.99)  acerto = 0%
+  HC (ε*=1)          moda f = 0.02       (freq  13/100)  moda x = (0.0, -0.01)  acerto = 100%
+  LRS (σ*=0.4)       moda f = 0.07       (freq   9/100)  moda x = (-0.02, -0.01)  acerto = 81%
+  GRS                moda f = 2.6        (freq   3/100)  moda x = (-0.29, -0.22)  acerto = 5%
+
+=== f4: Rastrigin (min) — referência f=0.00000 em x=[0. 0.] [analítico]
+  HC : ε* = 1 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  LRS: σ* = 0.6 (nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto)
+  HC (ε=0.1)         moda f = 49.75      (freq  97/100)  moda x = (-4.98, -4.97)  acerto = 0%
+  HC (ε*=1)          moda f = 0.01       (freq   9/100)  moda x = (-0.01, 0.0)  acerto = 93%
+  LRS (σ*=0.6)       moda f = 1.01       (freq   2/100)  moda x = (0.95, -0.04)  acerto = 24%
+  GRS                moda f = 6.27       (freq   2/100)  moda x = (0.07, -0.99)  acerto = 9%
+
+=== f5: Cosseno + gaussiana (max) — referência f=2.00045 em x=[0.015 1.   ] [grade densa]
+  HC : ε* = 15 (nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto)
+  LRS: σ* = 0.5 (nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto)
+  HC (ε=0.1)         moda f = 1.44       (freq 100/100)  moda x = (-9.73, -10.0)  acerto = 0%
+  HC (ε*=15)         moda f = 1.44       (freq  20/100)  moda x = (-9.74, -10.0)  acerto = 8%
+  LRS (σ*=0.5)       moda f = 0.53       (freq  49/100)  moda x = (-3.91, -10.0)  acerto = 11%
+  GRS                moda f = 1.42       (freq   5/100)  moda x = (-9.69, -8.91)  acerto = 3%
+
+=== f6: Senoides (max) — referência f=6.25241 em x=[2.6274 2.6274] [grade densa]
+  HC : ε* = 1.5 (menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas))
+  LRS: σ* = 0.8 (nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto)
+  HC (ε=0.1)         moda f = 1          (freq 100/100)  moda x = (-1.0, -1.0)  acerto = 0%
+  HC (ε*=1.5)        moda f = 6.18       (freq   5/100)  moda x = (2.63, 2.62)  acerto = 70%
+  LRS (σ*=0.8)       moda f = 3.9        (freq   3/100)  moda x = (2.12, 2.66)  acerto = 20%
+  GRS                moda f = 5.5        (freq   4/100)  moda x = (2.64, 2.16)  acerto = 22%
+
+Resultados em C:\Users\joaol\GitHub\av3-ia\results\part1  (tempo total 143.4s)

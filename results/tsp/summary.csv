@@ -1,0 +1,5 @@
+configuracao,rodadas,melhor,media,dp,mediana,moda_geracao_parada,freq_moda_parada,moda_geracao_do_melhor,freq_moda_melhor,geracao_parada_media,rodadas_aceitaveis_limiar,parada_threshold,parada_convergence,parada_stagnation,parada_max_generations,tempo_medio_s
+Ne=0,30,3290.46,6509.37,1224.76,7004.24,"[250, 500)",16,"[0, 250)",13,548.567,0,0,0,30,0,0.67412
+Ne=2,30,3066.28,3269.39,187.381,3207.09,"[5000, 5250)",9,"[4750, 5000)",9,3957.67,9,9,0,12,9,4.09059
+Ne=5,30,3033.99,3313.99,221.177,3248.82,"[3500, 3750)",6,"[3500, 3750)",5,3170.3,10,10,0,20,0,3.78032
+"Ne=2, mutação 1% por indivíduo",30,6568.04,8165.5,726.09,8208.89,"[0, 250)",30,"[0, 250)",30,47.9333,0,0,30,0,0,0.115502

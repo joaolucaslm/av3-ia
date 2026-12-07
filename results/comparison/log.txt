@@ -1,0 +1,16 @@
+f(x) = 10n + Σ(x_i² - 10cos(πx_i)), n = 50, x_i ∈ [-5.12, 5.12] (domínio adotado), mínimo f = 0
+GA: torneio k=3, SBX η=1 (pc=0.9), mutação gaussiana p_m=1/n, σ_m=1.0, Ne=2, 1000 gerações
+  N=  10: f final = 18.68 ± 6.38 (mediana 18.14) | 10010 avaliações | 0.082s por execução
+  N=  20: f final = 3.861 ± 2.84 (mediana 4.401) | 20020 avaliações | 0.144s por execução
+  N=  50: f final = 0.2359 ± 0.128 (mediana 0.2201) | 50050 avaliações | 0.260s por execução
+  N= 100: f final = 0.2212 ± 0.116 (mediana 0.2022) | 100100 avaliações | 0.387s por execução
+  N= 200: f final = 0.6558 ± 0.367 (mediana 0.6) | 200200 avaliações | 0.629s por execução
+  N= 400: f final = 1.643 ± 1.31 (mediana 1.022) | 400400 avaliações | 1.133s por execução
+N escolhido (equilíbrio custo x resultado) = 50
+
+Comparação com orçamento de 50050 avaliações (30 rodadas cada)
+  GA (N=50)                                f = 0.3156 ± 0.324 (melhor 0.06726) | 0.16s | memória 39.8 kB
+  SA (vizinhança por coordenada, σ=1)      f = 0.253 ± 0.0608 (melhor 0.1507) | 0.51s | memória 1.2 kB
+  SA (vizinhança completa, σ=0.1)          f = 187.9 ± 34.3 (melhor 123.5) | 0.65s | memória 1.2 kB
+
+Resultados em C:\Users\joaol\GitHub\av3-ia\results\comparison (tempo total 92.5s)

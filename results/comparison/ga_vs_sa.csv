@@ -1,0 +1,4 @@
+metodo,rodadas,f_melhor,f_media,f_dp,f_mediana,f_pior,avaliacoes_medias,tempo_medio_s,memoria_kB
+GA (N=50),30,0.0672594,0.315582,0.324459,0.242398,1.87446,50050,0.156654,39.8438
+"SA (vizinhança por coordenada, σ=1)",30,0.150735,0.253028,0.0608148,0.23831,0.421936,50050,0.51329,1.17188
+"SA (vizinhança completa, σ=0.1)",30,123.532,187.928,34.3012,186.909,258.428,50050,0.65338,1.17188

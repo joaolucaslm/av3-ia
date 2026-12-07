@@ -1,0 +1,121 @@
+configuracao,rodada,melhor_custo,geracao_parada,geracao_melhor,criterio,motivo,tempo_s
+Ne=0,1,7705.63,239,89,stagnation,estagnação do melhor (150 gerações sem melhoria),0.293544
+Ne=0,2,7253.52,431,281,stagnation,estagnação do melhor (150 gerações sem melhoria),0.563167
+Ne=0,3,6994.61,264,114,stagnation,estagnação do melhor (150 gerações sem melhoria),0.312919
+Ne=0,4,7831.24,365,215,stagnation,estagnação do melhor (150 gerações sem melhoria),0.482299
+Ne=0,5,4796.99,769,619,stagnation,estagnação do melhor (150 gerações sem melhoria),1.15547
+Ne=0,6,7764.08,231,81,stagnation,estagnação do melhor (150 gerações sem melhoria),0.785859
+Ne=0,7,7195.11,391,241,stagnation,estagnação do melhor (150 gerações sem melhoria),1.15471
+Ne=0,8,4541.35,762,612,stagnation,estagnação do melhor (150 gerações sem melhoria),1.68323
+Ne=0,9,3942.85,1135,985,stagnation,estagnação do melhor (150 gerações sem melhoria),1.39061
+Ne=0,10,7116.56,320,170,stagnation,estagnação do melhor (150 gerações sem melhoria),0.346386
+Ne=0,11,7897.45,265,115,stagnation,estagnação do melhor (150 gerações sem melhoria),0.272918
+Ne=0,12,7125.3,328,178,stagnation,estagnação do melhor (150 gerações sem melhoria),0.349674
+Ne=0,13,6795.44,648,498,stagnation,estagnação do melhor (150 gerações sem melhoria),0.677553
+Ne=0,14,5261.5,773,623,stagnation,estagnação do melhor (150 gerações sem melhoria),0.855857
+Ne=0,15,7089.63,386,236,stagnation,estagnação do melhor (150 gerações sem melhoria),0.422625
+Ne=0,16,6957.31,443,293,stagnation,estagnação do melhor (150 gerações sem melhoria),0.478548
+Ne=0,17,6449.22,554,404,stagnation,estagnação do melhor (150 gerações sem melhoria),0.587616
+Ne=0,18,5843.4,797,647,stagnation,estagnação do melhor (150 gerações sem melhoria),0.827062
+Ne=0,19,6241.25,351,201,stagnation,estagnação do melhor (150 gerações sem melhoria),0.373629
+Ne=0,20,7470.71,274,124,stagnation,estagnação do melhor (150 gerações sem melhoria),0.282604
+Ne=0,21,5720.91,623,473,stagnation,estagnação do melhor (150 gerações sem melhoria),0.665762
+Ne=0,22,7326.48,482,332,stagnation,estagnação do melhor (150 gerações sem melhoria),0.511819
+Ne=0,23,7013.86,410,260,stagnation,estagnação do melhor (150 gerações sem melhoria),0.425052
+Ne=0,24,3290.46,1713,1563,stagnation,estagnação do melhor (150 gerações sem melhoria),1.7649
+Ne=0,25,6966.83,355,205,stagnation,estagnação do melhor (150 gerações sem melhoria),0.360851
+Ne=0,26,7093.48,726,576,stagnation,estagnação do melhor (150 gerações sem melhoria),0.734906
+Ne=0,27,5701.96,665,515,stagnation,estagnação do melhor (150 gerações sem melhoria),0.665518
+Ne=0,28,7708.24,268,118,stagnation,estagnação do melhor (150 gerações sem melhoria),0.266194
+Ne=0,29,4886.66,1073,923,stagnation,estagnação do melhor (150 gerações sem melhoria),1.08427
+Ne=0,30,7299.18,416,266,stagnation,estagnação do melhor (150 gerações sem melhoria),0.448059
+Ne=2,1,3638.95,2851,2701,stagnation,estagnação do melhor (150 gerações sem melhoria),3.03079
+Ne=2,2,3126.68,5000,4973,max_generations,máximo de gerações (garantia) (5000 gerações),5.20691
+Ne=2,3,3110.72,3866,3866,threshold,limiar de custo (melhor custo 3110.72 <= (1 + 0.1) x referência 2829.98),3.9444
+Ne=2,4,3144.29,4298,4148,stagnation,estagnação do melhor (150 gerações sem melhoria),4.40949
+Ne=2,5,3112.42,2408,2408,threshold,limiar de custo (melhor custo 3112.42 <= (1 + 0.1) x referência 2829.98),2.52871
+Ne=2,6,3678.79,5000,4958,max_generations,máximo de gerações (garantia) (5000 gerações),5.17461
+Ne=2,7,3323.76,5000,4990,max_generations,máximo de gerações (garantia) (5000 gerações),5.14064
+Ne=2,8,3182.04,4618,4468,stagnation,estagnação do melhor (150 gerações sem melhoria),4.74166
+Ne=2,9,3480.98,5000,4954,max_generations,máximo de gerações (garantia) (5000 gerações),5.28792
+Ne=2,10,3094.24,2466,2466,threshold,limiar de custo (melhor custo 3094.24 <= (1 + 0.1) x referência 2829.98),2.58336
+Ne=2,11,3574.64,3681,3531,stagnation,estagnação do melhor (150 gerações sem melhoria),3.83881
+Ne=2,12,3233.42,5000,4950,max_generations,máximo de gerações (garantia) (5000 gerações),5.11032
+Ne=2,13,3405.08,3254,3104,stagnation,estagnação do melhor (150 gerações sem melhoria),3.34893
+Ne=2,14,3111.65,3687,3687,threshold,limiar de custo (melhor custo 3111.65 <= (1 + 0.1) x referência 2829.98),3.82298
+Ne=2,15,3639.52,3806,3656,stagnation,estagnação do melhor (150 gerações sem melhoria),3.92261
+Ne=2,16,3352.44,3753,3603,stagnation,estagnação do melhor (150 gerações sem melhoria),3.88462
+Ne=2,17,3108.64,4237,4237,threshold,limiar de custo (melhor custo 3108.64 <= (1 + 0.1) x referência 2829.98),4.40106
+Ne=2,18,3066.28,3733,3733,threshold,limiar de custo (melhor custo 3066.28 <= (1 + 0.1) x referência 2829.98),3.8584
+Ne=2,19,3118.07,5000,4981,max_generations,máximo de gerações (garantia) (5000 gerações),5.11166
+Ne=2,20,3303.15,4107,3957,stagnation,estagnação do melhor (150 gerações sem melhoria),4.18318
+Ne=2,21,3210.05,4122,3972,stagnation,estagnação do melhor (150 gerações sem melhoria),4.24415
+Ne=2,22,3264.87,2792,2642,stagnation,estagnação do melhor (150 gerações sem melhoria),2.88963
+Ne=2,23,3104.32,1742,1742,threshold,limiar de custo (melhor custo 3104.32 <= (1 + 0.1) x referência 2829.98),1.79096
+Ne=2,24,3104.8,2399,2399,threshold,limiar de custo (melhor custo 3104.80 <= (1 + 0.1) x referência 2829.98),2.47876
+Ne=2,25,3132.18,5000,4993,max_generations,máximo de gerações (garantia) (5000 gerações),5.08032
+Ne=2,26,3111.58,3380,3380,threshold,limiar de custo (melhor custo 3111.58 <= (1 + 0.1) x referência 2829.98),3.48961
+Ne=2,27,3204.13,4594,4444,stagnation,estagnação do melhor (150 gerações sem melhoria),4.70837
+Ne=2,28,3512.76,5000,4940,max_generations,máximo de gerações (garantia) (5000 gerações),5.23059
+Ne=2,29,3318.46,5000,4987,max_generations,máximo de gerações (garantia) (5000 gerações),5.20046
+Ne=2,30,3312.81,3936,3786,stagnation,estagnação do melhor (150 gerações sem melhoria),4.07374
+Ne=5,1,3497.74,2633,2483,stagnation,estagnação do melhor (150 gerações sem melhoria),2.82303
+Ne=5,2,3348.55,2909,2759,stagnation,estagnação do melhor (150 gerações sem melhoria),3.03858
+Ne=5,3,3154.94,4610,4460,stagnation,estagnação do melhor (150 gerações sem melhoria),4.80318
+Ne=5,4,3093.24,2182,2182,threshold,limiar de custo (melhor custo 3093.24 <= (1 + 0.1) x referência 2829.98),2.32431
+Ne=5,5,3111.06,1542,1542,threshold,limiar de custo (melhor custo 3111.06 <= (1 + 0.1) x referência 2829.98),1.70103
+Ne=5,6,3390.91,3064,2914,stagnation,estagnação do melhor (150 gerações sem melhoria),3.41678
+Ne=5,7,3033.99,3705,3705,threshold,limiar de custo (melhor custo 3033.99 <= (1 + 0.1) x referência 2829.98),4.41519
+Ne=5,8,3082.62,4083,4083,threshold,limiar de custo (melhor custo 3082.62 <= (1 + 0.1) x referência 2829.98),4.8902
+Ne=5,9,3097,2736,2736,threshold,limiar de custo (melhor custo 3097.00 <= (1 + 0.1) x referência 2829.98),4.66415
+Ne=5,10,3111.39,1663,1663,threshold,limiar de custo (melhor custo 3111.39 <= (1 + 0.1) x referência 2829.98),2.09079
+Ne=5,11,3108.34,2427,2427,threshold,limiar de custo (melhor custo 3108.34 <= (1 + 0.1) x referência 2829.98),2.7638
+Ne=5,12,3461.51,2523,2373,stagnation,estagnação do melhor (150 gerações sem melhoria),2.84831
+Ne=5,13,3619.08,3661,3511,stagnation,estagnação do melhor (150 gerações sem melhoria),4.14859
+Ne=5,14,3610.81,4042,3892,stagnation,estagnação do melhor (150 gerações sem melhoria),4.40606
+Ne=5,15,3473.42,3548,3398,stagnation,estagnação do melhor (150 gerações sem melhoria),3.90788
+Ne=5,16,3767.16,3617,3467,stagnation,estagnação do melhor (150 gerações sem melhoria),3.81906
+Ne=5,17,3549.77,3882,3732,stagnation,estagnação do melhor (150 gerações sem melhoria),4.09829
+Ne=5,18,3411.38,2725,2575,stagnation,estagnação do melhor (150 gerações sem melhoria),2.96787
+Ne=5,19,3471.01,3418,3268,stagnation,estagnação do melhor (150 gerações sem melhoria),4.0719
+Ne=5,20,3170.1,3771,3621,stagnation,estagnação do melhor (150 gerações sem melhoria),3.87803
+Ne=5,21,3107.33,2732,2732,threshold,limiar de custo (melhor custo 3107.33 <= (1 + 0.1) x referência 2829.98),2.96433
+Ne=5,22,3129.84,2367,2217,stagnation,estagnação do melhor (150 gerações sem melhoria),2.5191
+Ne=5,23,3094.18,1507,1507,threshold,limiar de custo (melhor custo 3094.18 <= (1 + 0.1) x referência 2829.98),1.63458
+Ne=5,24,3411.67,4174,4024,stagnation,estagnação do melhor (150 gerações sem melhoria),5.13553
+Ne=5,25,3253.41,3520,3370,stagnation,estagnação do melhor (150 gerações sem melhoria),3.78215
+Ne=5,26,3244.24,4615,4465,stagnation,estagnação do melhor (150 gerações sem melhoria),8.02236
+Ne=5,27,3645.43,2791,2641,stagnation,estagnação do melhor (150 gerações sem melhoria),3.321
+Ne=5,28,3687.31,3679,3529,stagnation,estagnação do melhor (150 gerações sem melhoria),4.10823
+Ne=5,29,3095.82,2457,2457,threshold,limiar de custo (melhor custo 3095.82 <= (1 + 0.1) x referência 2829.98),2.63869
+Ne=5,30,3186.56,4526,4376,stagnation,estagnação do melhor (150 gerações sem melhoria),8.20662
+"Ne=2, mutação 1% por indivíduo",1,8930.7,39,36,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.122317
+"Ne=2, mutação 1% por indivíduo",2,8400.64,66,66,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.201844
+"Ne=2, mutação 1% por indivíduo",3,8225.46,45,42,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.147069
+"Ne=2, mutação 1% por indivíduo",4,8845.37,43,40,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.115346
+"Ne=2, mutação 1% por indivíduo",5,8473.61,42,42,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.109362
+"Ne=2, mutação 1% por indivíduo",6,7854.89,51,47,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.137957
+"Ne=2, mutação 1% por indivíduo",7,8098.47,59,55,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.164931
+"Ne=2, mutação 1% por indivíduo",8,8747.85,48,45,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.130729
+"Ne=2, mutação 1% por indivíduo",9,8192.33,36,36,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0863425
+"Ne=2, mutação 1% por indivíduo",10,7866.96,41,37,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0981906
+"Ne=2, mutação 1% por indivíduo",11,7550.43,46,43,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0875567
+"Ne=2, mutação 1% por indivíduo",12,8031.82,43,43,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0888356
+"Ne=2, mutação 1% por indivíduo",13,7622.4,51,48,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.123542
+"Ne=2, mutação 1% por indivíduo",14,8264.51,54,51,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.13582
+"Ne=2, mutação 1% por indivíduo",15,8288.8,40,37,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0837347
+"Ne=2, mutação 1% por indivíduo",16,8612.41,50,50,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.105041
+"Ne=2, mutação 1% por indivíduo",17,6976.03,70,69,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.153946
+"Ne=2, mutação 1% por indivíduo",18,8338.1,61,60,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.118318
+"Ne=2, mutação 1% por indivíduo",19,7381.13,61,57,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.14938
+"Ne=2, mutação 1% por indivíduo",20,6568.04,66,62,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.150317
+"Ne=2, mutação 1% por indivíduo",21,8044.83,36,36,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0891283
+"Ne=2, mutação 1% por indivíduo",22,7179.95,69,67,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.16474
+"Ne=2, mutação 1% por indivíduo",23,8138.26,50,46,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0843124
+"Ne=2, mutação 1% por indivíduo",24,7710.35,43,42,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0893761
+"Ne=2, mutação 1% por indivíduo",25,8967.95,35,35,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0696809
+"Ne=2, mutação 1% por indivíduo",26,8364.61,41,40,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0955829
+"Ne=2, mutação 1% por indivíduo",27,7748.34,46,42,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.100312
+"Ne=2, mutação 1% por indivíduo",28,8411.54,39,35,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.107563
+"Ne=2, mutação 1% por indivíduo",29,10565.3,35,31,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0765185
+"Ne=2, mutação 1% por indivíduo",30,8564,32,28,convergence,convergência da população (>= 90% dos indivíduos com o mesmo custo),0.0772604

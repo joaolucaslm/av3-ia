@@ -1,0 +1,38 @@
+{
+  "f1": {
+    "epsilon_hc": 0.5,
+    "criterio_hc": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)",
+    "sigma_lrs": 0.3,
+    "criterio_lrs": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)"
+  },
+  "f2": {
+    "epsilon_hc": 1.5,
+    "criterio_hc": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)",
+    "sigma_lrs": 0.01,
+    "criterio_lrs": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)"
+  },
+  "f3": {
+    "epsilon_hc": 1.0,
+    "criterio_hc": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)",
+    "sigma_lrs": 0.4,
+    "criterio_lrs": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)"
+  },
+  "f4": {
+    "epsilon_hc": 1.0,
+    "criterio_hc": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)",
+    "sigma_lrs": 0.6,
+    "criterio_lrs": "nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto"
+  },
+  "f5": {
+    "epsilon_hc": 15.0,
+    "criterio_hc": "nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto",
+    "sigma_lrs": 0.5,
+    "criterio_lrs": "nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto"
+  },
+  "f6": {
+    "epsilon_hc": 1.5,
+    "criterio_hc": "menor valor em que o ótimo global é o resultado mais frequente (>= 50% das rodadas)",
+    "sigma_lrs": 0.8,
+    "criterio_lrs": "nenhum valor da grade fez do ótimo global o resultado mais frequente; escolhido o de maior taxa de acerto"
+  }
+}
